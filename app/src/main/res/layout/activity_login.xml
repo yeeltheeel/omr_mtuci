@@ -11,7 +11,7 @@
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:gravity="top"
+        android:gravity="center"
         android:orientation="vertical">
 
         <TextView
@@ -20,7 +20,7 @@
             android:layout_marginTop="20dp"
             android:layout_marginBottom="5dp"
             android:layout_marginHorizontal="20dp"
-            android:text="@string/app_name"
+            android:text="Войдите в аккаунт"
             android:textAlignment="center"
             android:textSize="22sp"
             android:textStyle="bold"
@@ -32,32 +32,90 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="0dp"
             android:layout_marginHorizontal="20dp"
-            android:text="@string/app_description"
+            android:text="Пожалуйста, введите свои данные"
             android:textAlignment="center"
             android:textSize="16sp"
+            android:textColor="@color/gray"
             />
 
     </LinearLayout>
 
-    <ImageView
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="70dp"
+        android:layout_marginHorizontal="20dp"
+        android:text="Электронная почта"
+        android:textAlignment="center"
+        android:textSize="16sp"
+        android:textColor="@color/dark_gray"
+        />
+
+    <EditText
+        android:id="@+id/fld_login_email"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginBottom="50dp"
-        android:layout_gravity="center"
-        android:adjustViewBounds="true"
-        android:contentDescription="@string/some_image"
-        android:scaleType="fitCenter"
-        android:src="@drawable/img_19199058_1"
+        android:minHeight="46dp"
+        android:layout_marginHorizontal="20dp"
+        android:layout_marginVertical="12dp"
+        android:background="@drawable/bg_button_tertiary"
+        android:autofillHints="Введите электронную почту"
+        android:hint="Введите электронную почту"
+        android:textSize="16sp"
+        android:paddingHorizontal="8dp"
+        android:inputType="textEmailAddress"
+        />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="20dp"
+        android:text="Пароль"
+        android:textAlignment="center"
+        android:textSize="16sp"
+        android:textColor="@color/dark_gray"
+        />
+
+    <EditText
+        android:id="@+id/fld_login_pass"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:minHeight="46dp"
+        android:layout_marginHorizontal="20dp"
+        android:layout_marginVertical="12dp"
+        android:background="@drawable/bg_button_tertiary"
+        android:autofillHints="Введите пароль"
+        android:hint="Введите пароль"
+        android:paddingHorizontal="8dp"
+        android:textSize="16sp"
+        android:inputType="textPassword"
+        />
+
+    <TextView
+        android:id="@+id/btn_forgot_pass"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="20dp"
+        android:layout_marginHorizontal="20dp"
+        android:padding="8dp"
+        android:text="Забыли пароль?"
+        android:textColor="@color/purple"
+        android:textAlignment="center"
+        android:textSize="16sp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
         />
 
     <androidx.appcompat.widget.AppCompatButton
-        android:id="@+id/btn_login"
+        android:id="@+id/btn_login_normal"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginBottom="12dp"
+        android:text="@string/login"
+        android:layout_marginVertical="12dp"
         android:layout_marginHorizontal="16dp"
         android:background="@drawable/bg_button"
-        android:text="@string/login"
+        android:gravity="center"
+        android:minHeight="56dp"
         android:textAllCaps="false"
         android:textColor="@color/white"
         android:textSize="16sp"
@@ -65,19 +123,47 @@
         app:layout_constraintEnd_toEndOf="parent"
         />
 
-    <androidx.appcompat.widget.AppCompatButton
+    <LinearLayout
+        android:id="@+id/btn_login_google"
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:background="@drawable/bg_button_tertiary"
+        android:gravity="center"
+        android:layout_marginHorizontal="16dp"
+        android:orientation="horizontal"
+        android:clickable="true"
+        android:focusable="true">
+
+        <ImageView
+            android:layout_width="30dp"
+            android:layout_height="30dp"
+            android:layout_marginRight="8dp"
+            android:src="@drawable/social_icon"
+            />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:text="Войти через Google"
+            android:textColor="@color/dark_gray"
+            android:textSize="16sp"
+            />
+    </LinearLayout>
+
+    <TextView
         android:id="@+id/btn_register"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginBottom="12dp"
-        android:layout_marginHorizontal="16dp"
-        android:background="@drawable/bg_button_secondary"
+        android:layout_marginVertical="50dp"
+        android:layout_marginHorizontal="20dp"
+        android:padding="8dp"
         android:text="@string/register"
-        android:textAllCaps="false"
         android:textColor="@color/purple"
+        android:textAlignment="center"
         android:textSize="16sp"
-        app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
         />
 
 </LinearLayout>

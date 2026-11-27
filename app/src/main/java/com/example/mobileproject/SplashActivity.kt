@@ -14,13 +14,21 @@ class SplashActivity : AppCompatActivity() {
         val splash = installSplashScreen()
         super.onCreate(savedInstanceState)
 
+        val prefs = getSharedPreferences("app", MODE_PRIVATE)
+        val onboardingDone = prefs.getBoolean("onboarding_done", false)
+        val token = prefs.getString("access_token", null)
+        val isLoggedIn = !token.isNullOrEmpty()
+
         Handler(Looper.getMainLooper()).postDelayed({
             when {
                 !hasInternetConnection(this) -> {
                     startActivity(Intent(this, NoInternetActivity::class.java))
                 }
-                !getSharedPreferences("app", MODE_PRIVATE).getBoolean("onboarding_done", false) -> {
+                !onboardingDone -> {
                     startActivity(Intent(this, OnboardingActivity::class.java))
+                }
+                !isLoggedIn -> {
+                    startActivity(Intent(this, AuthChoiceActivity::class.java))
                 }
                 else -> {
                     startActivity(Intent(this, MainActivity::class.java))

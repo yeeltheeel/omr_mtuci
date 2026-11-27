@@ -17,7 +17,7 @@ class OnboardingActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_onboarding)
 
-        val viewPager = findViewById<ViewPager2>(R.id.viewPager)
+        val viewPager = findViewById<ViewPager2>(R.id.view_pager)
         val btnSkip = findViewById<TextView>(R.id.btn_skip)
         val btnNext = findViewById<Button>(R.id.btn_next)
         val btnStart = findViewById<Button>(R.id.btn_start)
@@ -38,7 +38,7 @@ class OnboardingActivity : AppCompatActivity() {
             getSharedPreferences("app", MODE_PRIVATE).edit {
                 putBoolean("onboarding_done", true)
             }
-            startActivity(Intent(this, LoginActivity::class.java))
+            startActivity(Intent(this, AuthChoiceActivity::class.java))
             finish()
         }
 

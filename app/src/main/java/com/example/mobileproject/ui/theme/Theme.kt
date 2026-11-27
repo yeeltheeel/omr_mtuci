@@ -14,13 +14,15 @@ import androidx.compose.ui.platform.LocalContext
 private val DarkColorScheme = darkColorScheme(
     primary = Purple,
     secondary = Graphite,
-    tertiary = DarkGray
+    tertiary = DarkGray,
+    background = White
 )
 
 private val LightColorScheme = lightColorScheme(
     primary = Purple,
     secondary = Gray,
-    tertiary = LightBlue
+    tertiary = LightBlue,
+    background = White
 
     /* Other default colors to override
     background = Color(0xFFFFFBFE),

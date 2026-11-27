@@ -1,7 +1,7 @@
 <resources>
     <string name="app_name">DriveNext</string>
-    <string name="login">Login</string>
-    <string name="register">Register</string>
+    <string name="login">Войти</string>
+    <string name="register">Зарегистрироваться</string>
     <string name="repeat_prompt">Try again</string>
     <string name="no_connection">No internet connection</string>
     <string name="no_connection_comment">Check your connection and try again</string>
@@ -12,5 +12,5 @@
     <string name="skip">Пропустить</string>
     <string name="next">Далее</string>
     <string name="go">Поехали</string>
-    <!--    <string name=""></string>-->
+    <!--<string name=""></string>-->
 </resources>

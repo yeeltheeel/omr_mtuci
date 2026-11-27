@@ -23,7 +23,7 @@ class NoInternetActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_no_connection)
 
-        val btnRetry = findViewById<Button>(R.id.btnRetry)
+        val btnRetry = findViewById<Button>(R.id.btn_retry)
 
         btnRetry.setOnClickListener {
             if (hasInternetConnection(this)) {

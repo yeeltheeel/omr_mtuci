@@ -4,6 +4,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:orientation="vertical"
     android:layout_gravity="center"
+    android:background="@color/white"
     android:layout_width="match_parent"
     android:layout_height="match_parent">
 
@@ -21,7 +22,8 @@
             android:text="Создать аккаунт"
             android:textColor="@color/purple"
             android:textSize="22sp"
-            android:textStyle="bold" />
+            android:textStyle="bold"
+            />
 
         <TextView
             android:id="@+id/btn_reg1_back"
@@ -30,8 +32,8 @@
             android:layout_gravity="start|center_vertical"
             app:drawableStartCompat="@drawable/ic_arrow_back"
             android:textSize="22sp"
-            android:layout_marginBottom="2dp"
-            android:textStyle="bold" />
+            android:textStyle="bold"
+            />
 
     </FrameLayout>
 
@@ -71,20 +73,35 @@
         android:textColor="@color/dark_gray"
         />
 
-    <EditText
-        android:id="@+id/fld_reg_pass"
+    <com.google.android.material.textfield.TextInputLayout
+        android:id="@+id/til_reg_pass"
+        style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:minHeight="46dp"
         android:layout_marginHorizontal="20dp"
         android:layout_marginVertical="12dp"
-        android:background="@drawable/bg_button_tertiary"
-        android:autofillHints="Введите пароль"
         android:hint="Введите пароль"
-        android:paddingHorizontal="8dp"
-        android:textSize="16sp"
-        android:inputType="textPassword"
-        />
+        android:textColorHint="@color/gray"
+        app:boxBackgroundColor="@color/white"
+        app:boxCornerRadiusBottomEnd="12dp"
+        app:boxCornerRadiusBottomStart="12dp"
+        app:boxCornerRadiusTopEnd="12dp"
+        app:boxCornerRadiusTopStart="12dp"
+        app:endIconMode="password_toggle"
+        app:endIconTint="@color/gray">
+
+        <com.google.android.material.textfield.TextInputEditText
+            android:id="@+id/fld_reg_pass"
+            android:layout_width="match_parent"
+            android:layout_height="46dp"
+            android:autofillHints="password"
+            android:inputType="textPassword"
+            android:paddingHorizontal="8dp"
+            android:paddingVertical="0dp"
+            android:textSize="16sp"
+            />
+
+    </com.google.android.material.textfield.TextInputLayout>
 
     <TextView
         android:layout_width="wrap_content"
@@ -96,20 +113,35 @@
         android:textColor="@color/dark_gray"
         />
 
-    <EditText
-        android:id="@+id/fld_reg_rep_pass"
+    <com.google.android.material.textfield.TextInputLayout
+        android:id="@+id/til_rep_pass"
+        style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:minHeight="46dp"
         android:layout_marginHorizontal="20dp"
         android:layout_marginVertical="12dp"
-        android:background="@drawable/bg_button_tertiary"
-        android:autofillHints="Введите пароль"
         android:hint="Введите пароль"
-        android:paddingHorizontal="8dp"
-        android:textSize="16sp"
-        android:inputType="textPassword"
-        />
+        android:textColorHint="@color/gray"
+        app:boxBackgroundColor="@color/white"
+        app:boxCornerRadiusBottomEnd="12dp"
+        app:boxCornerRadiusBottomStart="12dp"
+        app:boxCornerRadiusTopEnd="12dp"
+        app:boxCornerRadiusTopStart="12dp"
+        app:endIconMode="password_toggle"
+        app:endIconTint="@color/gray">
+
+        <com.google.android.material.textfield.TextInputEditText
+            android:id="@+id/fld_reg_rep_pass"
+            android:layout_width="match_parent"
+            android:layout_height="46dp"
+            android:autofillHints="password"
+            android:inputType="textPassword"
+            android:paddingHorizontal="8dp"
+            android:paddingVertical="0dp"
+            android:textSize="16sp"
+            />
+
+    </com.google.android.material.textfield.TextInputLayout>
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -138,7 +170,8 @@
 
     <Space
         android:layout_width="match_parent"
-        android:layout_height="250dp"
+        android:layout_height="0dp"
+        android:layout_weight="1"
         />
 
     <androidx.appcompat.widget.AppCompatButton
@@ -146,7 +179,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:text="@string/next"
-        android:layout_marginVertical="12dp"
+        android:layout_marginVertical="80dp"
         android:layout_marginHorizontal="16dp"
         android:background="@drawable/bg_button"
         android:gravity="center"

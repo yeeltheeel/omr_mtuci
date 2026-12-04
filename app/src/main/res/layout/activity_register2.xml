@@ -1,8 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/white">
+
 <LinearLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:orientation="vertical"
+    android:background="@color/white"
     android:layout_gravity="center"
     android:layout_width="match_parent"
     android:layout_height="match_parent">
@@ -21,7 +28,8 @@
             android:text="Создать аккаунт"
             android:textColor="@color/purple"
             android:textSize="22sp"
-            android:textStyle="bold" />
+            android:textStyle="bold"
+            />
 
         <TextView
             android:id="@+id/btn_reg2_back"
@@ -30,14 +38,188 @@
             android:layout_gravity="start|center_vertical"
             app:drawableStartCompat="@drawable/ic_arrow_back"
             android:textSize="22sp"
-            android:layout_marginBottom="2dp"
-            android:textStyle="bold" />
+            android:textStyle="bold"
+            />
 
     </FrameLayout>
 
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="70dp"
+        android:layout_marginHorizontal="20dp"
+        android:text="Фамилия"
+        android:textAlignment="center"
+        android:textSize="16sp"
+        android:textColor="@color/dark_gray"
+        />
+
+    <EditText
+        android:id="@+id/fld_reg_surname"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:minHeight="46dp"
+        android:layout_marginHorizontal="20dp"
+        android:layout_marginVertical="12dp"
+        android:background="@drawable/bg_button_tertiary"
+        android:autofillHints="Введите фамилию"
+        android:hint="Введите фамилию"
+        android:textSize="16sp"
+        android:paddingHorizontal="8dp"
+        android:inputType="text"
+        />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="20dp"
+        android:text="Имя"
+        android:textAlignment="center"
+        android:textSize="16sp"
+        android:textColor="@color/dark_gray"
+        />
+
+    <EditText
+        android:id="@+id/fld_reg_name"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:minHeight="46dp"
+        android:layout_marginHorizontal="20dp"
+        android:layout_marginVertical="12dp"
+        android:background="@drawable/bg_button_tertiary"
+        android:autofillHints="Введите имя"
+        android:hint="Введите имя"
+        android:paddingHorizontal="8dp"
+        android:textSize="16sp"
+        android:inputType="text"
+        />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="20dp"
+        android:text="Отчество"
+        android:textAlignment="center"
+        android:textSize="16sp"
+        android:textColor="@color/dark_gray"
+        />
+
+    <EditText
+        android:id="@+id/fld_reg_patron"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:minHeight="46dp"
+        android:layout_marginHorizontal="20dp"
+        android:layout_marginVertical="12dp"
+        android:background="@drawable/bg_button_tertiary"
+        android:autofillHints="Введите отчество"
+        android:hint="Введите отчество"
+        android:paddingHorizontal="8dp"
+        android:textSize="16sp"
+        android:inputType="text"
+        />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="20dp"
+        android:text="Дата рождения"
+        android:textAlignment="center"
+        android:textSize="16sp"
+        android:textColor="@color/dark_gray"
+        />
+
+<!--    <EditText-->
+<!--        android:id="@+id/fld_reg_birthday"-->
+<!--        android:layout_width="match_parent"-->
+<!--        android:layout_height="wrap_content"-->
+<!--        android:minHeight="46dp"-->
+<!--        android:layout_marginHorizontal="20dp"-->
+<!--        android:layout_marginVertical="12dp"-->
+<!--        android:background="@drawable/bg_button_tertiary"-->
+<!--        android:autofillHints="DD/MM/YYYY"-->
+<!--        android:hint="DD/MM/YYYY"-->
+<!--        android:drawableStart="@drawable/ic_calendar"-->
+<!--        android:drawablePadding="8dp"-->
+<!--        android:focusable="false"-->
+<!--        android:clickable="true"-->
+<!--        android:cursorVisible="false"-->
+<!--        android:paddingHorizontal="8dp"-->
+<!--        android:textSize="16sp"-->
+<!--        android:inputType="date"-->
+<!--        />-->
+
+    <com.google.android.material.textfield.TextInputLayout
+        android:id="@+id/til_birthday"
+        style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="20dp"
+        android:layout_marginBottom="12dp"
+        android:layout_marginTop="8dp"
+        android:hint="DD/MM/YYYY"
+        android:textColorHint="@color/gray"
+        app:boxBackgroundColor="@color/white"
+        app:boxCornerRadiusBottomEnd="12dp"
+        app:boxCornerRadiusBottomStart="12dp"
+        app:boxCornerRadiusTopEnd="12dp"
+        app:boxCornerRadiusTopStart="12dp"
+        app:startIconDrawable="@drawable/ic_calendar"
+        app:startIconTint="@color/gray">
+
+        <com.google.android.material.textfield.TextInputEditText
+            android:id="@+id/fld_reg_birthday"
+            android:layout_width="match_parent"
+            android:layout_height="46dp"
+            android:focusable="false"
+            android:clickable="true"
+            android:inputType="none"
+            android:textSize="16sp"
+            android:paddingVertical="0dp"
+            />
+    </com.google.android.material.textfield.TextInputLayout>
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="20dp"
+        android:text="Пол"
+        android:textAlignment="center"
+        android:textSize="16sp"
+        android:textColor="@color/dark_gray"
+        />
+
+    <RadioGroup
+        android:id="@+id/rad_grp_gender"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginVertical="4dp"
+        android:layout_marginHorizontal="20dp"
+        android:orientation="horizontal"
+        android:gravity="center_vertical">
+
+        <RadioButton
+            android:id="@+id/rad_btn_gender_1"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Мужской"
+            android:checked="true"
+            android:layout_marginRight="20dp"
+            />
+
+        <RadioButton
+            android:id="@+id/rad_btn_gender_2"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Женский"
+            />
+
+    </RadioGroup>
+
     <Space
         android:layout_width="match_parent"
-        android:layout_height="250dp"
+        android:layout_height="0dp"
+        android:layout_weight="1"
         />
 
     <androidx.appcompat.widget.AppCompatButton
@@ -45,7 +227,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:text="@string/next"
-        android:layout_marginVertical="12dp"
+        android:layout_marginVertical="80dp"
         android:layout_marginHorizontal="16dp"
         android:background="@drawable/bg_button"
         android:gravity="center"
@@ -58,3 +240,4 @@
         />
 
 </LinearLayout>
+</ScrollView>

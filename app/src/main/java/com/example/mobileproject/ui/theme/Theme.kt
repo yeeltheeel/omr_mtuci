@@ -15,14 +15,16 @@ private val DarkColorScheme = darkColorScheme(
     primary = Purple,
     secondary = Graphite,
     tertiary = DarkGray,
-    background = White
+    background = White,
+    surface = White
 )
 
 private val LightColorScheme = lightColorScheme(
     primary = Purple,
     secondary = Gray,
     tertiary = LightBlue,
-    background = White
+    background = White,
+    surface = White
 
     /* Other default colors to override
     background = Color(0xFFFFFBFE),
@@ -42,15 +44,18 @@ fun MobileProjectTheme(
     dynamicColor: Boolean = true,
     content: @Composable () -> Unit
 ) {
-    val colorScheme = when {
-        dynamicColor && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S -> {
-            val context = LocalContext.current
-            if (darkTheme) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
-        }
+//    val colorScheme = when {
+//        dynamicColor && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S -> {
+//            val context = LocalContext.current
+//            if (darkTheme) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
+//        }
+//
+//        darkTheme -> DarkColorScheme
+//        else -> LightColorScheme
+//    }
 
-        darkTheme -> DarkColorScheme
-        else -> LightColorScheme
-    }
+    val context = LocalContext.current
+    val colorScheme = dynamicLightColorScheme(context)
 
     MaterialTheme(
         colorScheme = colorScheme,

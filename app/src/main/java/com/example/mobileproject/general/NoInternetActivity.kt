@@ -1,4 +1,4 @@
-package com.example.mobileproject
+package com.example.mobileproject.general
 
 import android.content.Context
 import android.content.Intent
@@ -7,6 +7,8 @@ import android.net.NetworkCapabilities
 import android.os.Bundle
 import android.widget.Button
 import androidx.appcompat.app.AppCompatActivity
+import com.example.mobileproject.R
+import com.example.mobileproject.main.MainActivity
 import kotlin.jvm.java
 
 fun hasInternetConnection(context: Context): Boolean {

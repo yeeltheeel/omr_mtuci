@@ -15,19 +15,21 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.MobileProject">
 
-        <activity android:name=".SplashActivity" android:exported="true"
+        <activity android:name=".general.SplashActivity" android:exported="true"
             android:theme="@style/Theme.MobileProject.Starting">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
-        <activity android:name=".NoInternetActivity" />
-        <activity android:name=".OnboardingActivity" />
-        <activity android:name=".AuthChoiceActivity" />
-        <activity android:name=".LoginActivity" />
-        <activity android:name=".RegistrationActivity" />
-        <activity android:name=".MainActivity" />
+        <activity android:name=".general.NoInternetActivity" />
+        <activity android:name=".general.OnboardingActivity" />
+        <activity android:name=".auth.AuthChoiceActivity" />
+        <activity android:name=".auth.LoginActivity" />
+        <activity android:name=".auth.RegistrationActivity" />
+        <activity android:name=".main.MainActivity" />
+        <activity android:name=".secondary.DetailsActivity" android:exported="false" />
+        <activity android:name=".secondary.BookActivity" android:exported="false" />
 
     </application>
 

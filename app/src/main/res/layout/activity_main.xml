@@ -1,48 +1,96 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout
-	xmlns:android="http://schemas.android.com/apk/res/android"
-	android:orientation="vertical"
-	android:background="@color/white"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+	android:id="@+id/content_layout"
+	xmlns:app="http://schemas.android.com/apk/res-auto"
 	android:layout_width="match_parent"
-	android:layout_height="match_parent">
+	android:layout_height="match_parent"
+	android:orientation="vertical"
+	android:background="@color/white">
 
-	<TextView
-		android:layout_width="wrap_content"
+	<LinearLayout
+		android:layout_width="match_parent"
 		android:layout_height="wrap_content"
-		android:layout_marginTop="20dp"
-		android:layout_marginBottom="5dp"
-		android:layout_marginHorizontal="16dp"
-		android:text="@string/app_name"
-		android:textAlignment="center"
-		android:textSize="22sp"
-		android:textStyle="bold"
-		android:textColor="@color/purple"
-		/>
+		android:background="@color/lavender"
+		android:orientation="vertical">
 
-	<TextView
-		android:layout_width="wrap_content"
-		android:layout_height="wrap_content"
-		android:layout_marginTop="0dp"
-		android:layout_marginHorizontal="16dp"
-		android:text="@string/app_description"
-		android:textSize="16sp"
-		/>
+		<SearchView
+			android:id="@+id/search_view"
+			android:layout_width="match_parent"
+			android:layout_height="wrap_content"
+			android:layout_marginHorizontal="16dp"
+			android:layout_marginTop="16dp"
+			android:background="@drawable/bg_button_tertiary"
+			android:textColor="@color/dark_gray"
+			android:queryHint="Поиск"
+			android:iconifiedByDefault="false"
+			android:inputType="text" />
+
+		<TextView
+			android:layout_width="wrap_content"
+			android:layout_height="wrap_content"
+			android:layout_marginHorizontal="16dp"
+			android:layout_marginVertical="16dp"
+			android:text="Давайте найдем автомобиль"
+			android:textSize="16sp"
+			android:textStyle="bold"
+			android:textColor="@color/dark_gray" />
+	</LinearLayout>
 
 	<FrameLayout
 		android:layout_width="match_parent"
-		android:layout_height="match_parent">
+		android:layout_height="0dp"
+		android:layout_weight="1">
 
-		<ImageView
+		<androidx.recyclerview.widget.RecyclerView
+			android:id="@+id/recycler_view"
 			android:layout_width="match_parent"
-			android:layout_height="wrap_content"
-			android:layout_marginBottom="50dp"
-			android:layout_gravity="center"
-			android:adjustViewBounds="true"
-			android:contentDescription="@string/some_image"
-			android:scaleType="fitCenter"
-			android:src="@drawable/img_19199058_1"
-			/>
+			android:layout_height="match_parent"
+			android:layout_marginHorizontal="4dp"
+			android:layout_marginVertical="4dp" />
 
+		<ProgressBar
+			android:id="@+id/progressBar"
+			android:layout_width="wrap_content"
+			android:layout_height="wrap_content"
+			android:layout_gravity="center"
+			android:visibility="gone" />
+
+		<LinearLayout
+			android:id="@+id/errorLayout"
+			android:layout_width="match_parent"
+			android:layout_height="match_parent"
+			android:gravity="center"
+			android:orientation="vertical"
+			android:visibility="gone">
+
+			<TextView
+				android:layout_width="wrap_content"
+				android:layout_height="wrap_content"
+				android:text="Не удалось загрузить данные. Попробуйте снова"
+				android:textSize="16sp"
+				android:textColor="@color/dark_gray"
+				android:gravity="center" />
+
+			<androidx.appcompat.widget.AppCompatButton
+				android:id="@+id/btnRetry"
+				android:layout_width="wrap_content"
+				android:layout_height="wrap_content"
+				android:layout_marginTop="16dp"
+				android:background="@drawable/bg_button"
+				android:text="Повторить"
+				android:textAllCaps="false"
+				android:textColor="@color/white" />
+		</LinearLayout>
 	</FrameLayout>
+
+	<com.google.android.material.bottomnavigation.BottomNavigationView
+		android:id="@+id/bottom_navigation"
+		android:layout_width="match_parent"
+		android:layout_height="wrap_content"
+		android:background="@color/white"
+		app:itemIconTint="@color/dark_gray"
+		app:itemTextColor="@color/dark_gray"
+		app:labelVisibilityMode="unlabeled"
+		app:menu="@menu/bottom_nav_menu" />
 
 </LinearLayout>

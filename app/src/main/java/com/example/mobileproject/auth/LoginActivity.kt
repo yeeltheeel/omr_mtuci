@@ -1,4 +1,4 @@
-package com.example.mobileproject
+package com.example.mobileproject.auth
 
 import android.content.Intent
 import android.os.Bundle
@@ -21,6 +21,9 @@ import android.widget.LinearLayout
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.edit
+import androidx.credentials.GetCredentialResponse
+import com.example.mobileproject.R
+import com.example.mobileproject.main.MainActivity
 
 class LoginActivity : AppCompatActivity() {
     private var email = ""
@@ -68,6 +71,10 @@ class LoginActivity : AppCompatActivity() {
                 return@setOnClickListener
             }
 
+            getSharedPreferences("app", MODE_PRIVATE).edit {
+                putString("access_token", "new_user_token")
+            }
+
             startActivity(Intent(this, MainActivity::class.java))
             finish()
         }
@@ -108,7 +115,7 @@ class LoginActivity : AppCompatActivity() {
         }
     }
 
-    private fun handleSignInResult(result: androidx.credentials.GetCredentialResponse) {
+    private fun handleSignInResult(result: GetCredentialResponse) {
         val credential = result.credential
 
         if (credential is CustomCredential &&

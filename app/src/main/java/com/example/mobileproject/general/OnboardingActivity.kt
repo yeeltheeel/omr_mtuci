@@ -1,4 +1,4 @@
-package com.example.mobileproject
+package com.example.mobileproject.general
 
 import android.content.Intent
 import android.os.Bundle
@@ -11,6 +11,8 @@ import androidx.core.content.edit
 import androidx.fragment.app.Fragment
 import androidx.viewpager2.adapter.FragmentStateAdapter
 import androidx.viewpager2.widget.ViewPager2
+import com.example.mobileproject.auth.AuthChoiceActivity
+import com.example.mobileproject.R
 
 class OnboardingActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {

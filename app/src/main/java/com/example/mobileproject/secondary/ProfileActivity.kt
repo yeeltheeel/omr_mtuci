@@ -1,4 +1,4 @@
-package com.example.mobileproject.main
+package com.example.mobileproject.secondary
 
 import android.content.Intent
 import android.os.Bundle

@@ -1,4 +1,4 @@
-package com.example.mobileproject.data
+package com.example.mobileproject.data.types
 
 import java.time.LocalDate
 

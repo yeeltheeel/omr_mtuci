@@ -4,7 +4,7 @@ import android.os.Bundle
 import androidx.appcompat.app.AppCompatActivity
 import androidx.fragment.app.Fragment
 import com.example.mobileproject.R
-import com.example.mobileproject.main.fragments.BookingsFragment
+import com.example.mobileproject.main.fragments.FavesFragment
 import com.example.mobileproject.main.fragments.HomeFragment
 import com.example.mobileproject.main.fragments.SettingsFragment
 import com.google.android.material.bottomnavigation.BottomNavigationView
@@ -35,7 +35,7 @@ class MainActivity : AppCompatActivity() {
                     true
                 }
                 R.id.nav_bookmark -> {
-                    loadFragment(BookingsFragment())
+                    loadFragment(FavesFragment())
                     true
                 }
                 R.id.nav_profile -> {
@@ -60,7 +60,7 @@ class MainActivity : AppCompatActivity() {
 
     private fun getFragmentForId(id: Int): Fragment = when (id) {
         R.id.nav_home -> HomeFragment()
-        R.id.nav_bookmark -> BookingsFragment()
+        R.id.nav_bookmark -> FavesFragment()
         R.id.nav_profile -> SettingsFragment()
         else -> HomeFragment()
     }

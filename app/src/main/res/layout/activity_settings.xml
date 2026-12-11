@@ -15,7 +15,8 @@
         android:text="Настройки"
         android:textColor="@color/purple"
         android:textSize="22sp"
-        android:textStyle="bold" />
+        android:textStyle="bold"
+        />
 
     <LinearLayout
         android:id="@+id/btnProfile"
@@ -44,7 +45,7 @@
                 android:scaleType="centerCrop"
                 android:contentDescription="Аватар"
                 android:src="@drawable/ic_person"
-                android:layout_margin="12dp"
+                android:layout_margin="16dp"
                 app:tint="@color/dark_gray"
                 />
 
@@ -83,16 +84,11 @@
             app:tint="@color/dark_gray" />
     </LinearLayout>
 
-<!--    <View-->
-<!--        android:layout_width="match_parent"-->
-<!--        android:layout_height="1dp"-->
-<!--        android:background="@color/gray"-->
-<!--        android:layout_marginVertical="8dp"-->
-<!--        />-->
 
     <LinearLayout
         android:id="@+id/btnBookings"
         style="@style/SettingsItemStyle">
+
         <ImageView
             style="@style/SettingsIconStyle"
             android:src="@drawable/ic_bookings"

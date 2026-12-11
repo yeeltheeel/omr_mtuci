@@ -5,7 +5,7 @@ import android.view.View
 import androidx.fragment.app.Fragment
 import com.example.mobileproject.R
 
-class BookingsFragment : Fragment(R.layout.activity_bookings) {
+class FavesFragment : Fragment(R.layout.activity_favorites) {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
     }

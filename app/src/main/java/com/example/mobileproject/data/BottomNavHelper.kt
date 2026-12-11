@@ -7,7 +7,7 @@ import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
 import com.example.mobileproject.R
-import com.example.mobileproject.main.fragments.BookingsFragment
+import com.example.mobileproject.main.fragments.FavesFragment
 import com.example.mobileproject.main.fragments.HomeFragment
 import com.example.mobileproject.main.fragments.SettingsFragment
 
@@ -34,7 +34,7 @@ object BottomNavHelper {
         }
         activity.findViewById<View>(R.id.nav_bookmark).setOnClickListener {
             if (currentTab != 1) {
-                activity.startActivity(Intent(activity, BookingsFragment::class.java))
+                activity.startActivity(Intent(activity, FavesFragment::class.java))
                 activity.overridePendingTransition(0, 0)
                 activity.finish()
             }

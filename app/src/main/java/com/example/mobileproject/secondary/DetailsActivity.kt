@@ -4,8 +4,8 @@ import android.os.Bundle
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
 import com.example.mobileproject.R
-import com.example.mobileproject.data.CarData
-import com.example.mobileproject.data.carList
+import com.example.mobileproject.data.types.CarData
+import com.example.mobileproject.data.types.carList
 
 class DetailsActivity: AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {

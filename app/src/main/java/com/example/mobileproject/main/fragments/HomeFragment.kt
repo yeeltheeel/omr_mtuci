@@ -13,9 +13,9 @@ import androidx.fragment.app.Fragment
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.example.mobileproject.R
-import com.example.mobileproject.data.CarAdapter
-import com.example.mobileproject.data.CarData
-import com.example.mobileproject.data.carList
+import com.example.mobileproject.data.adapters.CarAdapter
+import com.example.mobileproject.data.types.CarData
+import com.example.mobileproject.data.types.carList
 import com.example.mobileproject.secondary.BookActivity
 import com.example.mobileproject.secondary.DetailsActivity
 
@@ -91,7 +91,7 @@ class HomeFragment : Fragment(R.layout.activity_main) {
                 errorLayout.visibility = View.VISIBLE
             }
         }
-        Handler(Looper.getMainLooper()).postDelayed(runnable, 1500)
+        Handler(Looper.getMainLooper()).postDelayed(runnable, 0)
     }
 
     private fun filterCars(query: String) {

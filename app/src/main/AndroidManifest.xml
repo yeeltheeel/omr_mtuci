@@ -24,13 +24,17 @@
         </activity>
         <activity android:name=".general.NoInternetActivity" />
         <activity android:name=".general.OnboardingActivity" />
+
         <activity android:name=".auth.AuthChoiceActivity" />
         <activity android:name=".auth.LoginActivity" />
         <activity android:name=".auth.RegistrationActivity" />
+
         <activity android:name=".main.MainActivity" />
+
         <activity android:name=".secondary.DetailsActivity" android:exported="false" />
         <activity android:name=".secondary.BookActivity" android:exported="false" />
-        <activity android:name=".main.ProfileActivity" android:exported="false" />
+        <activity android:name=".secondary.ProfileActivity" android:exported="false" />
+        <activity android:name=".secondary.BookingsActivity" android:exported="false" />
     </application>
 
 </manifest>

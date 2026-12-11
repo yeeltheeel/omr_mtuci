@@ -1,5 +1,10 @@
-package com.example.mobileproject.main
+package com.example.mobileproject.data
 
+import android.graphics.Typeface
+import android.text.Spannable
+import android.text.SpannableString
+import android.text.style.ForegroundColorSpan
+import android.text.style.StyleSpan
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -17,7 +22,21 @@ data class CarData(
     val price: Number,
     val fuel: String,
     val type: String,
-    val imageId: Int
+    val imageUrl: Int // String
+)
+
+//val carList = listOf(
+//    CarData(1, "Camry","Toyota",  3000, "Бензин","А/Т", R.drawable.ic_launcher_background),
+//    CarData(2, "X5", "BMW", 8000,"Дизель", "А/Т", R.drawable.ic_launcher_background),
+//    CarData(3, "Rio","Kia",  2000, "Бензин","Механика",  R.drawable.ic_launcher_background),
+//    CarData(4, "Solaris","Hyundai",  2500, "Бензин", "А/Т", R.drawable.ic_launcher_background),
+//    CarData(5, "S 500 Sedan", "Mercedes Benz", 2500, "Бензин", "А/Т", R.drawable.ic_launcher_background)
+//)
+val carList = listOf(
+    CarData(1, "S 500 Sedan", "Mercedes Benz", 2500, "Бензин", "А/Т", R.drawable.mercedes),
+    CarData(2, "S 500 Sedan", "Mercedes Benz", 2500, "Бензин", "А/Т", R.drawable.mercedes),
+    CarData(3, "S 500 Sedan", "Mercedes Benz", 2500, "Бензин", "А/Т", R.drawable.mercedes)
+
 )
 
 class CarAdapter(
@@ -50,26 +69,26 @@ class CarAdapter(
         holder.tvType.text = car.type
 
         val priceText = "${car.price}₽ в день"
-        val spannable = android.text.SpannableString(priceText)
+        val spannable = SpannableString(priceText)
         val darkGray = ContextCompat.getColor(holder.itemView.context, R.color.dark_gray)
         val gray = ContextCompat.getColor(holder.itemView.context, R.color.gray)
         spannable.setSpan(
-            android.text.style.ForegroundColorSpan(darkGray),
+            ForegroundColorSpan(darkGray),
             0, priceText.indexOf("₽") + 1,
-            android.text.Spannable.SPAN_EXCLUSIVE_EXCLUSIVE
+            Spannable.SPAN_EXCLUSIVE_EXCLUSIVE
         )
         spannable.setSpan(
-            android.text.style.StyleSpan(android.graphics.Typeface.BOLD),
+            StyleSpan(Typeface.BOLD),
             0, priceText.indexOf("₽") + 1,
-            android.text.Spannable.SPAN_EXCLUSIVE_EXCLUSIVE
+            Spannable.SPAN_EXCLUSIVE_EXCLUSIVE
         )
         spannable.setSpan(
-            android.text.style.ForegroundColorSpan(gray),
+            ForegroundColorSpan(gray),
             priceText.indexOf("₽") + 1, priceText.length,
-            android.text.Spannable.SPAN_EXCLUSIVE_EXCLUSIVE
+            Spannable.SPAN_EXCLUSIVE_EXCLUSIVE
         )
         holder.tvPrice.text = spannable
-        //holder.ivImage.setImageResource(car.imageId)
+        holder.ivImage.setImageResource(car.imageUrl)
 
         holder.btnDetails.setOnClickListener { onDetailsClick(car) }
         holder.btnBook.setOnClickListener { onBookClick(car) }

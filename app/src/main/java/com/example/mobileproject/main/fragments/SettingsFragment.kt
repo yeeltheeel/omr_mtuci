@@ -6,6 +6,7 @@ import android.view.View
 import android.widget.LinearLayout
 import androidx.fragment.app.Fragment
 import com.example.mobileproject.R
+import com.example.mobileproject.auth.AuthChoiceActivity
 import com.example.mobileproject.secondary.BookingsActivity
 import com.example.mobileproject.secondary.ProfileActivity
 
@@ -21,6 +22,5 @@ class SettingsFragment : Fragment(R.layout.activity_settings) {
         view.findViewById<LinearLayout>(R.id.btnBookings)?.setOnClickListener {
             startActivity(Intent(requireContext(), BookingsActivity::class.java))
         }
-
     }
 }

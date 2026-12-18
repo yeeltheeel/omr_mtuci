@@ -23,13 +23,15 @@ class BookActivity: AppCompatActivity() {
         setContentView(R.layout.activity_new_booking_success)
 
         findViewById<TextView>(R.id.btn_bookings).setOnClickListener {
-            startActivity(Intent(this, BookingsActivity::class.java))
-            finish()
+            val i = Intent(this, BookingsActivity::class.java)
+            i.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
+            startActivity(i)
         }
 
         findViewById<Button>(R.id.btn_home).setOnClickListener {
-            startActivity(Intent(this, MainActivity::class.java))
-            finish()
+            val i = Intent(this, MainActivity::class.java)
+            i.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
+            startActivity(i)
         }
     }
 }

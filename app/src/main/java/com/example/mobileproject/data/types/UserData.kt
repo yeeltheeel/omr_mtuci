@@ -3,7 +3,7 @@ package com.example.mobileproject.data.types
 import java.time.LocalDate
 
 data class UserData(
-    val id: Int,
+    val id: Long,
     val surname: String,
     val name: String,
     val patronim: String,
@@ -16,11 +16,5 @@ data class UserData(
     val passportUrl: String? = null,
     val gmail: String? = null,
     val dateRegistered: LocalDate = LocalDate.now()
-)
-
-val testUser = UserData(
-    1, "Иванов", "Иван", "Иванович", "ivanov@mtuci.ru", "Мужской", LocalDate.of(1997, 1, 1),
-    8828384234, LocalDate.of(2026, 7, 12), null, null,
-    "ivanov@gmail.com"
 )
 

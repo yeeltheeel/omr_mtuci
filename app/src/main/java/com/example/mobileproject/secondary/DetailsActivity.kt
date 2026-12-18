@@ -5,7 +5,7 @@ import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
 import com.example.mobileproject.R
 import com.example.mobileproject.data.types.CarData
-import com.example.mobileproject.data.types.carList
+import com.example.mobileproject.data.carList
 
 class DetailsActivity: AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -27,8 +27,7 @@ class DetailsActivity: AppCompatActivity() {
     }
 
     private fun getCarById(id: Int): CarData? {
-        val allCars = carList
-        return allCars.find { it.id.toInt() == id }
+        return carList.find { it.id.toInt() == id }
     }
 
 }

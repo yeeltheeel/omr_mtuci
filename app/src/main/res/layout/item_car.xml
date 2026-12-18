@@ -53,7 +53,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="8dp"
-                    android:text="3000₽ в день"
+                    android:text="2500₽ в день"
                     android:textSize="16sp"
                     android:textStyle="bold"
                     android:textColor="@color/dark_gray"
@@ -68,7 +68,7 @@
                 android:layout_height="120dp"
                 android:scaleType="centerCrop"
                 android:layout_gravity="end"
-                android:src="@drawable/image_31"
+                android:src="@drawable/mercedes"
                 android:background="@color/white"
                 android:contentDescription="Car Image"
                 />

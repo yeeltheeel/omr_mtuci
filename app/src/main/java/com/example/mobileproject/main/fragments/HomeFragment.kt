@@ -15,7 +15,7 @@ import androidx.recyclerview.widget.RecyclerView
 import com.example.mobileproject.R
 import com.example.mobileproject.data.adapters.CarAdapter
 import com.example.mobileproject.data.types.CarData
-import com.example.mobileproject.data.types.carList
+import com.example.mobileproject.data.carList
 import com.example.mobileproject.secondary.BookActivity
 import com.example.mobileproject.secondary.DetailsActivity
 
@@ -54,12 +54,14 @@ class HomeFragment : Fragment(R.layout.activity_main) {
 
         searchView.setOnQueryTextListener(object : SearchView.OnQueryTextListener {
             override fun onQueryTextSubmit(query: String?): Boolean {
-                if (!query.isNullOrBlank()) filterCars(query)
+                if (!query.isNullOrBlank())
+                    filterCars(query)
                 return true
             }
 
             override fun onQueryTextChange(newText: String?): Boolean {
-                if (newText.isNullOrBlank()) carAdapter.updateCars(allCars)
+                if (newText.isNullOrBlank())
+                    carAdapter.updateCars(allCars)
                 else filterCars(newText)
                 return true
             }

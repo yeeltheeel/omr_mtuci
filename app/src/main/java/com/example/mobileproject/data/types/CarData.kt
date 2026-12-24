@@ -9,5 +9,7 @@ data class CarData(
     val price: Number = 0,
     val fuel: String = "Бензин",
     val type: String = "А/Т",
-    val imageUrl: Int // String
+    val imageUrl: Int, // String,
+    val address: String = "Авиамоторная ул., 8, стр. 2",
+    val description: String = "None"
 )

@@ -46,10 +46,12 @@ dependencies {
     implementation(libs.androidx.compose.ui)
     implementation(libs.androidx.compose.ui.graphics)
     implementation(libs.androidx.compose.ui.tooling.preview)
+    implementation(libs.androidx.core.i18n)
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.lifecycle.runtime.ktx)
 
     implementation(platform(libs.bom))
+    implementation(libs.androidx.sqlite.ktx)
     implementation(libs.postgrest.kt)
     implementation(libs.auth.kt)
     implementation(libs.ktor.client.android)

@@ -9,8 +9,9 @@ data class CarEntity(
     val model: String,
     val brand: String,
     val price: Int,
-    val address: String,
     val fuel: String,
     val type: String,
-    val imageUrl: String
+    val imageUrl: String,
+    val address: String,
+    val description: String
 )

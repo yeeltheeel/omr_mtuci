@@ -28,7 +28,7 @@
                 />
 
             <TextView
-                android:id="@+id/btn_reg2_back"
+                android:id="@+id/btn_back"
                 android:layout_width="24dp"
                 android:layout_height="wrap_content"
                 android:layout_gravity="start|center_vertical"
@@ -141,6 +141,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="tbd"
+            android:layout_marginBottom="16dp"
             android:textSize="14sp"
             />
 

@@ -18,25 +18,26 @@ val testUser = UserData(
     "ivanov@gmail.com"
 )
 
-//val carList = listOf(
-//    CarData(1, "Camry","Toyota",  3000, "Бензин","А/Т", R.drawable.ic_launcher_background),
-//    CarData(2, "X5", "BMW", 8000,"Дизель", "А/Т", R.drawable.ic_launcher_background),
-//    CarData(3, "Rio","Kia",  2000, "Бензин","Механика",  R.drawable.ic_launcher_background),
-//    CarData(4, "Solaris","Hyundai",  2500, "Бензин", "А/Т", R.drawable.ic_launcher_background),
-//    CarData(5, "S 500 Sedan", "Mercedes Benz", 2500, "Бензин", "А/Т", R.drawable.ic_launcher_background)
-//)
 val carList = listOf(
-    CarData(1, "S 500 Sedan", "Mercedes Benz", 2500, "Бензин", "А/Т", R.drawable.mercedes),
-    CarData(2, "S 500 Sedan", "Mercedes Benz", 2500, "Бензин", "А/Т", R.drawable.mercedes),
-    CarData(3, "S 500 Sedan", "Mercedes Benz", 2500, "Бензин", "А/Т", R.drawable.mercedes)
+    CarData(1, "S 500 Sedan", "Mercedes Benz", 2500, "Бензин", "А/Т", R.drawable.mercedes, "Авиамоторная ул., 8, стр. 2"),
+    CarData(2, "S 500 Sedan", "Mercedes Benz", 2500, "Бензин", "А/Т", R.drawable.mercedes, "Авиамоторная ул., 8, стр. 2"),
+    CarData(3, "S 500 Sedan", "Mercedes Benz", 2500, "Бензин", "А/Т", R.drawable.mercedes, "Авиамоторная ул., 8, стр. 2"),
+    CarData(4, "Model 3 2019", "Tesla", 2500, "Электро", "А/Т", R.drawable.mercedes, "Авиамоторная ул., 8, стр. 2",
+        "Tesla Model 3 оснащена 2-х литровым турбированным 4-х рядным бензмновым двигателем, который обеспечивает 255 лошадиных сил и 273 фунт/фут крутящего момента. Она имеет задний привод и 9-ти ступенчатую автоматическую коробку.")
 )
 
 val bookingList = listOf(
     BookingData(
         1,
+        1,
+        1,
         LocalDateTime.of(2024, 9, 27, 8, 0),
         LocalDateTime.of(2024, 9, 30, 8, 0),
-        1,
-        1
+        status = "Завершено",
+        isActive = false
         )
+)
+
+val favesList = listOf(
+    carList[0]
 )

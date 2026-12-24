@@ -35,6 +35,7 @@
         <activity android:name=".secondary.BookActivity" android:exported="false" />
         <activity android:name=".secondary.ProfileActivity" android:exported="false" />
         <activity android:name=".secondary.BookingsActivity" android:exported="false" />
+        <activity android:name=".secondary.BookingDetailsActivity" android:exported="false" />
     </application>
 
 </manifest>

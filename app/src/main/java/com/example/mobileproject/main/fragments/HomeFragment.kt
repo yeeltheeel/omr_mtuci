@@ -10,14 +10,19 @@ import android.widget.ProgressBar
 import android.widget.SearchView
 import android.widget.Toast
 import androidx.fragment.app.Fragment
+import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.example.mobileproject.R
 import com.example.mobileproject.data.adapters.CarAdapter
 import com.example.mobileproject.data.types.CarData
 import com.example.mobileproject.data.carList
+import com.example.mobileproject.data.database.AppDatabase
+import com.example.mobileproject.data.database.entities.toCarData
+import com.example.mobileproject.data.types.CurrentUser
 import com.example.mobileproject.secondary.BookActivity
 import com.example.mobileproject.secondary.DetailsActivity
+import kotlinx.coroutines.launch
 
 class HomeFragment : Fragment(R.layout.activity_main) {
     private lateinit var recyclerView: RecyclerView
@@ -41,12 +46,12 @@ class HomeFragment : Fragment(R.layout.activity_main) {
             emptyList(),
             onDetailsClick = { car ->
                 val intent = Intent(requireContext(), DetailsActivity::class.java)
-                intent.putExtra("car_id", car.id.toInt())
+                intent.putExtra("car_id", car.id)
                 startActivity(intent)
             },
             onBookClick = { car ->
                 val intent = Intent(requireContext(), BookActivity::class.java)
-                intent.putExtra("car_id", car.id.toInt())
+                intent.putExtra("car_id", car.id)
                 startActivity(intent)
             }
         )
@@ -77,23 +82,30 @@ class HomeFragment : Fragment(R.layout.activity_main) {
     private fun loadCars() {
         progressBar.visibility = View.VISIBLE
         errorLayout.visibility = View.GONE
-        contentLayout.visibility = View.GONE
+        recyclerView.visibility = View.GONE
 
-        val runnable = Runnable {
-            val isSuccess = true
+        viewLifecycleOwner.lifecycleScope.launch {
+            try {
+                val cars = AppDatabase.getInstance(requireContext())
+                    .carDao()
+                    .getAll()
+                    .map { it.toCarData() }
 
-            if (isSuccess) {
-                allCars = carList
+                allCars = cars
                 carAdapter.updateCars(allCars)
 
                 progressBar.visibility = View.GONE
-                contentLayout.visibility = View.VISIBLE
-            } else {
+                if (allCars.isEmpty()) {
+                    errorLayout.visibility = View.VISIBLE
+                } else {
+                    recyclerView.visibility = View.VISIBLE
+                }
+            } catch (e: Exception) {
+                android.util.Log.e("HomeFragment", "loadCars error", e)
                 progressBar.visibility = View.GONE
                 errorLayout.visibility = View.VISIBLE
             }
         }
-        Handler(Looper.getMainLooper()).postDelayed(runnable, 0)
     }
 
     private fun filterCars(query: String) {

@@ -28,7 +28,7 @@
                 />
 
             <TextView
-                android:id="@+id/btn_reg2_back"
+                android:id="@+id/btn_back"
                 android:layout_width="24dp"
                 android:layout_height="wrap_content"
                 android:layout_gravity="start|center_vertical"
@@ -163,6 +163,7 @@
             android:layout_marginVertical="8dp">
 
             <TextView
+                android:id="@+id/tv_price_label"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="Аренда автомобиля x3 дня:"
@@ -177,7 +178,7 @@
                 android:layout_height="wrap_content"
                 android:layout_gravity="end"
                 android:layout_marginHorizontal="16dp"
-                android:text="2500 Р/день"
+                android:text="2500₽/день"
                 android:textSize="14sp"
                 android:textColor="@color/dark_gray"
                 />
@@ -191,6 +192,7 @@
             android:layout_marginVertical="8dp">
 
             <TextView
+                android:id="@+id/tv_insurance_label"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="Страховка x3 дня:"
@@ -199,13 +201,13 @@
                 />
 
             <TextView
-                android:id="@+id/tv_varranty"
+                android:id="@+id/tv_insurance"
                 android:textAlignment="textEnd"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_gravity="end"
                 android:layout_marginHorizontal="16dp"
-                android:text="300 Р/день"
+                android:text="300₽/день"
                 android:textSize="14sp"
                 android:textColor="@color/dark_gray"
                 />
@@ -247,7 +249,7 @@
                         android:layout_height="wrap_content"
                         android:layout_gravity="end|bottom"
                         android:layout_marginHorizontal="16dp"
-                        android:text="8400 Р"
+                        android:text="8400₽"
                         android:textAlignment="textEnd"
                         android:textColor="@color/dark_gray"
                         android:textSize="18sp"
@@ -277,7 +279,7 @@
                         android:layout_height="wrap_content"
                         android:layout_gravity="end"
                         android:layout_marginHorizontal="16dp"
-                        android:text="1500 Р"
+                        android:text="15000₽"
                         android:textAlignment="textEnd"
                         android:textColor="@color/dark_gray"
                         android:textSize="14sp"

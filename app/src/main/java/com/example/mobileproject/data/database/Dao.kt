@@ -35,17 +35,18 @@ interface CarDao {
 
 @Dao
 interface FavoriteDao {
-    @Query("SELECT * FROM favorites")
-    suspend fun getAll(): List<FavoriteEntity>
 
-    @Query("SELECT EXISTS(SELECT 1 FROM favorites WHERE carId = :carId)")
-    suspend fun isFavorite(carId: Int): Boolean
+    @Query("SELECT * FROM favorites WHERE userId = :userId")
+    suspend fun getAllForUser(userId: Long): List<FavoriteEntity>
+
+    @Query("SELECT EXISTS(SELECT 1 FROM favorites WHERE carId = :carId AND userId = :userId)")
+    suspend fun isFavorite(carId: Long, userId: Long): Boolean
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insert(fav: FavoriteEntity)
 
-    @Query("DELETE FROM favorites WHERE carId = :carId")
-    suspend fun delete(carId: Int)
+    @Query("DELETE FROM favorites WHERE carId = :carId AND userId = :userId")
+    suspend fun delete(carId: Long, userId: Long)
 }
 
 @Dao

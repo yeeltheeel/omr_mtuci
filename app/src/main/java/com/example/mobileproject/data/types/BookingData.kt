@@ -5,8 +5,11 @@ import java.time.LocalDateTime
 
 data class BookingData(
     val id: Long,
+    val carId: Long,
+    val userId: Long,
     val dateStart: LocalDateTime,
     val dateEnd: LocalDateTime,
-    val carId: Long,
-    val userId: Long
+    val status: String = "Одобрено",
+    val totalSum: Int = 0,
+    val isActive: Boolean = true
 )

@@ -93,8 +93,8 @@ class AddCarActivity : AppCompatActivity() {
         etMileage.setText(mileage)
         etDesc.setText(description)
 
-        val transmissions = listOf("А/Т", "Механика")
-        val adapter = ArrayAdapter(this, android.R.layout.simple_spinner_item, transmissions).apply {
+        val transmissions = listOf("Трансмиссия", "А/Т", "Механика")
+        val adapter = ArrayAdapter(this, R.layout.item_spinner, transmissions).apply {
             setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
         }
         spTrans.adapter = adapter
@@ -112,7 +112,8 @@ class AddCarActivity : AppCompatActivity() {
             btnSubmit.isEnabled = etYear.text.isNotBlank() &&
                     etBrand.text.isNotBlank() &&
                     etModel.text.isNotBlank() &&
-                    etMileage.text.isNotBlank()
+                    etMileage.text.isNotBlank() &&
+                    spTrans.selectedItemPosition != 0
                     // etDesc.text.isNotBlank()
         }
 

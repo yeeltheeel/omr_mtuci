@@ -22,7 +22,7 @@ object DateTimeMapper {
 
 fun imageResByName(name: String?): Int = when (name) {
     "mercedes" -> R.drawable.mercedes
-    "tesla" -> R.drawable.image_31
+    "tesla" -> R.drawable.tesla
     else -> R.drawable.mercedes
 }
 

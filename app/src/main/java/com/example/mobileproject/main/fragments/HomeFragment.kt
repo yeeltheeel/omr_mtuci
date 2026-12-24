@@ -2,8 +2,6 @@ package com.example.mobileproject.main.fragments
 
 import android.content.Intent
 import android.os.Bundle
-import android.os.Handler
-import android.os.Looper
 import android.view.View
 import android.widget.Button
 import android.widget.ProgressBar
@@ -16,11 +14,9 @@ import androidx.recyclerview.widget.RecyclerView
 import com.example.mobileproject.R
 import com.example.mobileproject.data.adapters.CarAdapter
 import com.example.mobileproject.data.types.CarData
-import com.example.mobileproject.data.carList
 import com.example.mobileproject.data.database.AppDatabase
 import com.example.mobileproject.data.database.entities.toCarData
-import com.example.mobileproject.data.types.CurrentUser
-import com.example.mobileproject.secondary.BookActivity
+import com.example.mobileproject.secondary.booking.BookActivity
 import com.example.mobileproject.secondary.DetailsActivity
 import kotlinx.coroutines.launch
 

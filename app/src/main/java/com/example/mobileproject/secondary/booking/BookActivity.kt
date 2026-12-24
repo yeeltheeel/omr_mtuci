@@ -1,12 +1,16 @@
-package com.example.mobileproject.secondary
+package com.example.mobileproject.secondary.booking
 
 import android.content.Intent
 import android.os.Bundle
+import android.text.Spannable
+import android.text.SpannableString
+import android.text.style.ForegroundColorSpan
 import android.widget.Button
 import android.widget.ImageView
 import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.content.ContextCompat
 import androidx.lifecycle.lifecycleScope
 import com.example.mobileproject.R
 import com.example.mobileproject.data.database.AppDatabase
@@ -172,29 +176,29 @@ class BookActivity : AppCompatActivity() {
         val total = rent + insurance
         val deposit = 15000
 
-        val gray = androidx.core.content.ContextCompat.getColor(this, R.color.gray)
+        val gray = ContextCompat.getColor(this, R.color.gray)
 
         val priceLabel = findViewById<TextView>(R.id.tv_price_label)
         val prefix = "Аренда автомобиля "
         val xDays = "x$days дня"
         val suffix = ":"
         val priceText = prefix + xDays + suffix
-        val priceSpannable = android.text.SpannableString(priceText)
+        val priceSpannable = SpannableString(priceText)
         priceSpannable.setSpan(
-            android.text.style.ForegroundColorSpan(gray),
+            ForegroundColorSpan(gray),
             prefix.length, prefix.length + xDays.length,
-            android.text.Spannable.SPAN_EXCLUSIVE_EXCLUSIVE
+            Spannable.SPAN_EXCLUSIVE_EXCLUSIVE
         )
         priceLabel.text = priceSpannable
 
         val insLabel = findViewById<TextView>(R.id.tv_insurance_label)
         val insPrefix = "Страховка "
         val insText = insPrefix + xDays + suffix
-        val insSpannable = android.text.SpannableString(insText)
+        val insSpannable = SpannableString(insText)
         insSpannable.setSpan(
-            android.text.style.ForegroundColorSpan(gray),
+            ForegroundColorSpan(gray),
             insPrefix.length, insPrefix.length + xDays.length,
-            android.text.Spannable.SPAN_EXCLUSIVE_EXCLUSIVE
+            Spannable.SPAN_EXCLUSIVE_EXCLUSIVE
         )
         insLabel.text = insSpannable
 

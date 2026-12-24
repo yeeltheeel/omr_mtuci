@@ -9,12 +9,12 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.lifecycleScope
 import com.example.mobileproject.R
 import com.example.mobileproject.data.types.CarData
-import com.example.mobileproject.data.carList
 import com.example.mobileproject.data.database.AppDatabase
 import com.example.mobileproject.data.database.FavoriteDao
 import com.example.mobileproject.data.database.entities.FavoriteEntity
 import com.example.mobileproject.data.database.entities.toCarData
 import com.example.mobileproject.data.types.CurrentUser
+import com.example.mobileproject.secondary.booking.BookActivity
 import kotlinx.coroutines.launch
 
 class DetailsActivity : AppCompatActivity() {

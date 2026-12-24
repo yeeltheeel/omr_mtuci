@@ -1,26 +1,20 @@
-package com.example.mobileproject.secondary
+package com.example.mobileproject.secondary.booking
 
-import android.content.Context
 import android.content.Intent
 import android.os.Bundle
-import android.os.Handler
-import android.os.Looper
+import android.util.Log
 import android.view.View
 import android.widget.ProgressBar
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
-import androidx.core.content.ContentProviderCompat.requireContext
 import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.example.mobileproject.R
 import com.example.mobileproject.data.adapters.BookingAdapter
 import com.example.mobileproject.data.types.BookingData
-import com.example.mobileproject.data.bookingList
 import com.example.mobileproject.data.database.AppDatabase
 import com.example.mobileproject.data.database.entities.toBookingData
-import com.example.mobileproject.data.database.entities.toCarData
-import com.example.mobileproject.main.fragments.SettingsFragment
 import kotlinx.coroutines.launch
 
 class BookingsActivity : AppCompatActivity() {
@@ -77,7 +71,7 @@ class BookingsActivity : AppCompatActivity() {
                     recyclerView.visibility = View.VISIBLE
                 }
             } catch (e: Exception) {
-                android.util.Log.e("BookingsActivity", "loadItems error", e)
+                Log.e("BookingsActivity", "loadItems error", e)
                 progressBar.visibility = View.GONE
                 errorLayout.visibility = View.VISIBLE
             }

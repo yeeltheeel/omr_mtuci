@@ -9,15 +9,11 @@ import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.example.mobileproject.R
-import com.example.mobileproject.data.adapters.BookingAdapter
-import com.example.mobileproject.data.adapters.CarAdapter
 import com.example.mobileproject.data.adapters.FaveAdapter
 import com.example.mobileproject.data.carList
 import com.example.mobileproject.data.database.AppDatabase
-import com.example.mobileproject.data.favesList
-import com.example.mobileproject.data.types.CarData
 import com.example.mobileproject.data.types.CurrentUser
-import com.example.mobileproject.secondary.BookActivity
+import com.example.mobileproject.secondary.booking.BookActivity
 import com.example.mobileproject.secondary.DetailsActivity
 import kotlinx.coroutines.launch
 

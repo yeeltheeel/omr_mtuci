@@ -1,4 +1,4 @@
-package com.example.mobileproject.secondary
+package com.example.mobileproject.secondary.booking
 
 import android.os.Bundle
 import android.view.View
@@ -18,6 +18,7 @@ import com.example.mobileproject.data.types.BookingData
 import com.example.mobileproject.data.types.CarData
 import com.example.mobileproject.data.types.CurrentUser
 import kotlinx.coroutines.launch
+import java.time.temporal.ChronoUnit
 
 class BookingDetailsActivity : AppCompatActivity() {
 
@@ -56,7 +57,7 @@ class BookingDetailsActivity : AppCompatActivity() {
             } catch (e: Exception) {
                 Toast.makeText(
                     this@BookingDetailsActivity,
-                    "Не удалось загрузить данные. Попробуйте снова.",
+                    "Не удалось загрузить данные. Попробуйте снова",
                     Toast.LENGTH_SHORT
                 ).show()
             }
@@ -90,7 +91,7 @@ class BookingDetailsActivity : AppCompatActivity() {
 
         findViewById<TextView>(R.id.tvStatus).text = entity.status
 
-        val days = java.time.temporal.ChronoUnit.DAYS
+        val days = ChronoUnit.DAYS
             .between(start.toLocalDate(), end.toLocalDate())
             .toInt()
             .coerceAtLeast(1)
@@ -125,7 +126,7 @@ class BookingDetailsActivity : AppCompatActivity() {
             } catch (e: Exception) {
                 Toast.makeText(
                     this@BookingDetailsActivity,
-                    "Не удалось отменить бронирование. Попробуйте снова.",
+                    "Не удалось отменить бронирование. Попробуйте снова",
                     Toast.LENGTH_SHORT
                 ).show()
             }
